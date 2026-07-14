@@ -13,7 +13,6 @@
     <modules>
         <module>tester</module>
         <module>orchestrator</module>
-        <module>analyzer</module>
         <module>trakpi</module>
     </modules>
 
@@ -29,11 +28,6 @@
     <dependencyManagement>
         <dependencies>
             <!-- project dependencies -->
-            <dependency>
-                <groupId>org.opentripplanner.trakpi</groupId>
-                <artifactId>trakpi-core-analyzer</artifactId>
-                <version>${project.version}</version>
-            </dependency>
             <dependency>
                 <groupId>org.opentripplanner.trakpi</groupId>
                 <artifactId>trakpi-core-cli</artifactId>
