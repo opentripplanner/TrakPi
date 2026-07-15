@@ -10,6 +10,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.double
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -23,13 +24,23 @@ class FileResultsStorageTest {
         val dir = Files.createTempDirectory("results")
         val clock = Clock.fixed(Instant.parse("2026-06-23T04:00:00Z"), ZoneOffset.UTC)
         val storage = FileResultsStorage(dir, clock)
-        val run = RunMetadata.create(version = "dev", startedAt = Instant.parse("2026-06-23T04:00:00Z"))
+        val run =
+            RunMetadata.create(
+                version = "dev",
+                application = "my-planner",
+                startedAt = Instant.parse("2026-06-23T04:00:00Z"),
+                referenceVersion = "dev",
+                testsetVersion = "testset-1",
+            )
 
         storage.store(
             run,
             TestCaseResult(
                 requestId = "request-1",
+                method = "trip",
+                success = true,
                 rawResponse = """{"data":{"trip":{"tripPatterns":[]}}}""",
+                attributes = mapOf("http_status_code" to "200", "http_status_class" to "2xx"),
                 kpis = listOf(Kpi("itineraryCount", 5.0)),
             ),
         )
@@ -39,9 +50,17 @@ class FileResultsStorageTest {
         val obj = Json.parseToJsonElement(file.readText()).jsonObject
         assertEquals(run.runId, obj["runId"]!!.jsonPrimitive.content)
         assertEquals("dev", obj["version"]!!.jsonPrimitive.content)
+        assertEquals("my-planner", obj["application"]!!.jsonPrimitive.content)
+        assertEquals(true, obj["isReferenceVersion"]!!.jsonPrimitive.boolean)
+        assertEquals("dev", obj["referenceVersion"]!!.jsonPrimitive.content)
+        assertEquals("testset-1", obj["testsetVersion"]!!.jsonPrimitive.content)
         assertEquals("request-1", obj["requestId"]!!.jsonPrimitive.content)
+        assertEquals("trip", obj["method"]!!.jsonPrimitive.content)
+        assertEquals(true, obj["success"]!!.jsonPrimitive.boolean)
         assertEquals("2026-06-23T04:00:00Z", obj["timestamp"]!!.jsonPrimitive.content)
         assertEquals(5.0, obj["kpis"]!!.jsonObject["itineraryCount"]!!.jsonPrimitive.double)
+        assertEquals("200", obj["attributes"]!!.jsonObject["http_status_code"]!!.jsonPrimitive.content)
+        assertEquals("2xx", obj["attributes"]!!.jsonObject["http_status_class"]!!.jsonPrimitive.content)
         assertEquals(
             """{"data":{"trip":{"tripPatterns":[]}}}""",
             obj["rawResponse"]!!.jsonPrimitive.content,

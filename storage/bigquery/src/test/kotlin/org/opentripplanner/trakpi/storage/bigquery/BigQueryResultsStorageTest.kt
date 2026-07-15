@@ -9,14 +9,28 @@ import org.opentripplanner.trakpi.tester.spi.RunMetadata
 import org.opentripplanner.trakpi.tester.spi.TestCaseResult
 
 class BigQueryResultsStorageTest {
-    private val run = RunMetadata.create(version = "dev", startedAt = Instant.parse("2026-07-08T04:00:00Z"))
+    private val run =
+        RunMetadata.create(
+            version = "dev",
+            application = "my-planner",
+            startedAt = Instant.parse("2026-07-08T04:00:00Z"),
+            referenceVersion = "baseline",
+            testsetVersion = "testset-1",
+        )
+
+    private fun result(kpis: List<Kpi>) =
+        TestCaseResult(
+            requestId = "request-001",
+            method = "trip",
+            success = true,
+            rawResponse = "{}",
+            attributes = mapOf("http_status_code" to "200", "http_status_class" to "2xx"),
+            kpis = kpis,
+        )
 
     @Test
     fun `maps each KPI to one row carrying the run and request dimensions`() {
-        val result =
-            TestCaseResult("request-001", "{}", listOf(Kpi("routingTimeMs", 98.1), Kpi("itineraryCount", 5.0)))
-
-        val rows = BigQueryResultsStorage.toRows(run, result)
+        val rows = BigQueryResultsStorage.toRows(run, result(listOf(Kpi("routingTimeMs", 98.1), Kpi("itineraryCount", 5.0))))
 
         assertEquals(2, rows.size)
         val row = rows.first()
@@ -25,8 +39,16 @@ class BigQueryResultsStorageTest {
             mapOf(
                 "run_id" to run.runId,
                 "version" to "dev",
+                "application" to "my-planner",
                 "run_ts" to "2026-07-08T04:00:00Z",
+                "is_reference_version" to false,
+                "reference_version" to "baseline",
+                "testset_version" to "testset-1",
                 "request_id" to "request-001",
+                "method" to "trip",
+                "success" to true,
+                "http_status_code" to "200",
+                "http_status_class" to "2xx",
                 "kpi_name" to "routingTimeMs",
                 "value" to 98.1,
             ),
@@ -36,7 +58,13 @@ class BigQueryResultsStorageTest {
     }
 
     @Test
-    fun `a result with no KPIs yields no rows`() {
-        assertTrue(BigQueryResultsStorage.toRows(run, TestCaseResult("r", "{}", emptyList())).isEmpty())
+    fun `a result with no KPIs yields one dimension-only row`() {
+        val rows = BigQueryResultsStorage.toRows(run, result(emptyList()))
+
+        assertEquals(1, rows.size)
+        assertEquals("${run.runId}:request-001", rows.first().insertId)
+        assertTrue("kpi_name" !in rows.first().content)
+        assertTrue("value" !in rows.first().content)
+        assertEquals("trip", rows.first().content["method"])
     }
 }
