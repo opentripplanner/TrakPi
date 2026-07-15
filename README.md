@@ -107,7 +107,7 @@ Only a single instance can be started at a time.
 
 ## Usage - Inspecting results
 Each `trakpi test` run writes one JSON file per request to `results/<runId>/<requestId>.json` (the
-`FileResultsStorage` default; the output location is configured by the integration — see its docs).
+`FileResultsWriter` default; the output location is configured by the integration — see its docs).
 Each file holds the
 run metadata, the raw planner response, and the computed KPIs under `kpis`. Read them however you
 like — [`jq`](https://jqlang.github.io/jq/) is handy for quick aggregates. For example, to average

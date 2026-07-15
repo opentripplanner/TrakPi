@@ -14,5 +14,6 @@
         <module>core</module>
         <module>storage/bigquery</module>
         <module>storage/file</module>
+        <module>storage/gcs</module>
     </modules>
 </project>
