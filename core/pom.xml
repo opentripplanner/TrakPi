@@ -12,6 +12,7 @@
 
     <modules>
         <module>tester</module>
+        <module>testset</module>
         <module>orchestrator</module>
         <module>trakpi</module>
     </modules>
@@ -41,6 +42,11 @@
             <dependency>
                 <groupId>org.opentripplanner.trakpi</groupId>
                 <artifactId>trakpi-core-tester</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.opentripplanner.trakpi</groupId>
+                <artifactId>trakpi-core-testset</artifactId>
                 <version>${project.version}</version>
             </dependency>
 

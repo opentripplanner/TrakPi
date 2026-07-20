@@ -23,6 +23,10 @@
         </dependency>
         <dependency>
             <groupId>org.opentripplanner.trakpi</groupId>
+            <artifactId>trakpi-core-testset</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.opentripplanner.trakpi</groupId>
             <artifactId>trakpi-core-orchestrator</artifactId>
         </dependency>
 
