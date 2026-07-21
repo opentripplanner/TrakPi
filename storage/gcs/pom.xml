@@ -40,6 +40,11 @@
             <artifactId>trakpi-core-tester</artifactId>
             <version>${trakpi.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.opentripplanner.trakpi</groupId>
+            <artifactId>trakpi-core-testset</artifactId>
+            <version>${trakpi.version}</version>
+        </dependency>
 
         <!-- 3rd party dependencies -->
         <dependency>
