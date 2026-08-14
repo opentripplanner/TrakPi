@@ -12,9 +12,15 @@
 
     <artifactId>trakpi-core-orchestrator</artifactId>
     <name>Trakπ Core Orchestrator</name>
-    <description>Lifecycle management (prepare/start/stop) for the travel planner under test.</description>
+    <description>Lifecycle management (start/stop) for the travel planner under test.</description>
 
     <dependencies>
+        <!-- project dependencies -->
+        <dependency>
+            <groupId>org.opentripplanner.trakpi</groupId>
+            <artifactId>trakpi-core-common</artifactId>
+        </dependency>
+
         <!-- 3rd party dependencies -->
         <dependency>
             <groupId>org.jetbrains.kotlin</groupId>
