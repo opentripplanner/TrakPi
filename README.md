@@ -10,12 +10,12 @@ entirely generic, which means you can use it to test any travel planner you like
 adapters. Trakπ exposes a small SPI for this purpose. It includes a command line interface, so to use it, include the
 library in your project, implement the adapters, and wire up the CLI.
 
+### Why the name Trakπ?
 
-### Why the name Trackπ?
-
-- It is short for **Ttrack**ing **P**erformance **I**ndikators.
-- Pi (π) in mathematics is the ratio of the circumference of a circle to its diameter. It does not change when the diameter changes, like the goal of the Trackπ tool - we want to measure "values/KPIs" that don't change but describe important aspects of the system under test.
- 
+- It is short for **Trak**ing **P**erformance **I**ndicators, with π standing in for "PI".
+- Pi (π) in mathematics is the ratio of a circle's circumference to its diameter. It does not change when
+  the diameter changes, like the goal of the Trakπ tool: we want to measure values/KPIs that don't change
+  but that describe important aspects of the system under test.
 
 ## User guide
 TODO
@@ -38,9 +38,9 @@ mvn -f core/pom.xml -pl tester test
 
 The goal of Trakπ is to measure _travel planner_ quality. We want to build a general tool to issue travel planning requests and to build a history of planning results to analyze. Many test tools validate the result by matching the result to an expected value. However, this approach does not scale well to a large number of test cases, and false positives are common with a high maintenance cost. This tool is designed to have zero test-case maintenance cost. Therefore;
 
-- We instead compute _Key Performance Indicators (KPIs)_ for each test case/test run. These can be compared with a reference (production) and tracked over time. A KPI can be generic (response time, HTTP status code, number of-graphql-errors) or querry specific (minimum number of transfers in the result of a trip planning call, name matches when looking up entities, findXById).
+- We instead compute _Key Performance Indicators (KPIs)_ for each test case/test run. These can be compared with a reference (production) and tracked over time. A KPI can be generic (response time, HTTP status code, number of graphql errors) or query specific (minimum number of transfers in the result of a trip planning call, name matches when looking up entities, findXById).
 - What is the _best_ itinerary in a given case is subjective. So, instead of comparing two itineraries, we can decompose it and compare key component values instead, like number-of-transfers, walk-distance, operator-spread, minimum-waiting-time, etc.
-- By tracking KPIs over time, we can discover changes caused by bugs and changes in data. We can also meassure improvments in quality.
+- By tracking KPIs over time, we can discover changes caused by bugs and changes in data. We can also measure improvements in quality.
 
 
 ## Key Performance Indicators (KPIs)
