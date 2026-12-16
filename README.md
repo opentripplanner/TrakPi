@@ -8,8 +8,7 @@ Trakπ is a library and CLI tool for testing and tracking the quality of travel 
 regressions, performance or any other _key performance indicators_ (KPIs) you might need. The tool is developed to be
 entirely generic, which means you can use it to test any travel planner you like, provided you implement the necessary
 adapters. Trakπ exposes a small SPI for this purpose. It includes a command line interface, so to use it, include the
-library in your project, implement the adapters, and wire up the CLI. A reference implementation made for testing
-[OpenTripPlanner](https://github.com/opentripplanner/OpenTripPlanner) is provided in reference/otp.
+library in your project, implement the adapters, and wire up the CLI.
 
 
 ### Why the name Trackπ?
@@ -22,11 +21,11 @@ library in your project, implement the adapters, and wire up the CLI. A referenc
 TODO
 
 ## Development
-Requires JDK 25+ and Maven. The repository holds three independent builds — `core` (the library),
-`storage`, and `reference/otp`. Use Maven to build the project:
+Requires JDK 25+ and Maven. The repository holds the `core` library and the `storage` adapters. Use
+Maven to build the project:
 
 ```bash
-mvn pom.xml install
+mvn install
 ```
 
 Test a single core module with `-pl`:
@@ -34,9 +33,6 @@ Test a single core module with `-pl`:
 ```bash
 mvn -f core/pom.xml -pl tester test
 ```
-
-### Running the OTP reference
-To use the OTP reference (`reference/otp`) with a local build of trakpi.core, build `core` first (`mvn -f core/pom.xml install`), then see [README](reference/otp/README.md).
 
 ## Goals
 
@@ -123,15 +119,6 @@ trakpi analyze --loaderargs "--results-dir results/"
 trakpi analyze --loaderargs "--results-dir results/" --version <sha> --baseline <sha>
 ```
 
-When runs are produced by a CI job that uploads each run as a build artifact, assemble the history locally first. The
-included helper does this for the OTP reference's GitHub Actions artifacts (it is the only GitHub-aware piece; trakpi
-just reads the folder it produces):
-
-```bash
-scripts/download-artifacts.sh results/
-trakpi analyze --loaderargs "--results-dir results/"
-```
-
 ## Inputs - requests
 Each test run executes a set or requests. These are loaded from a folder of text files as configured in the config file.
 Each text file contains one planner request, and the filename (without extension) is treated as extension.
@@ -157,8 +144,7 @@ trakpi diff --version A --baseline B
 
 
 ## Writing a planner adapter
-An adapter is needed for each planner you wish to test against. By default, Trakπ comes with an adapter for
-[OpenTripPlanner](https://github.com/opentripplanner/OpenTripPlanner). 
+An adapter is needed for each planner you wish to test against.
 
 A planner must implement the following SPI:
 * Prepare: Accepts a list of plannerargs. No output.

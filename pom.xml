@@ -12,7 +12,6 @@
 
     <modules>
         <module>core</module>
-        <module>reference/otp</module>
         <module>storage/bigquery</module>
         <module>storage/file</module>
     </modules>
