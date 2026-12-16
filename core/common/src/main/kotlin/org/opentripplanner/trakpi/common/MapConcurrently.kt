@@ -6,10 +6,10 @@ import java.util.concurrent.Executors
 
 /**
  * Lazily maps each element with [transform], running up to [maxInFlight] transforms at once on virtual threads, and
- * yields the non-null results as they complete, in no particular order. Meant for transforms that mostly wait on I/O,
- * such as storage or a remote planner. Elements are pulled from the source only as slots free up, so at
- * most [maxInFlight] elements are being transformed or waiting to be consumed at any time. A transform's exception
- * is rethrown to the consumer when its result would have been yielded.
+ * yields the non-null results as they complete, in no particular order. Meant for work that mostly waits on I/O.
+ * Elements are pulled from the source only as slots free up, so at most [maxInFlight] elements are being transformed
+ * or waiting to be consumed at any time. A transform's exception is rethrown to the consumer when its result would
+ * have been yielded.
  */
 fun <T, R : Any> Sequence<T>.mapConcurrently(maxInFlight: Int, transform: (T) -> R?): Sequence<R> {
     require(maxInFlight >= 1) { "maxInFlight must be at least 1, was $maxInFlight" }
