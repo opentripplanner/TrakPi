@@ -1,4 +1,4 @@
-package org.opentripplanner.trakpi.tester
+package org.opentripplanner.trakpi.common
 
 import java.io.ByteArrayOutputStream
 import java.io.PrintStream

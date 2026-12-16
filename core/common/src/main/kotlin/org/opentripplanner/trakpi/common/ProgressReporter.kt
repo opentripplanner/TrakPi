@@ -1,6 +1,6 @@
-package org.opentripplanner.trakpi.tester
+package org.opentripplanner.trakpi.common
 
-internal interface ProgressReporter {
+interface ProgressReporter {
     /**
      * Reports that [itemsProcessed] out of [total] items have been processed.
      *

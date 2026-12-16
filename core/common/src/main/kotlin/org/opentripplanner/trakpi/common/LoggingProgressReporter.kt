@@ -1,4 +1,4 @@
-package org.opentripplanner.trakpi.tester
+package org.opentripplanner.trakpi.common
 
 /** Logs progress to standard out as a separate line per report. */
 internal class LoggingProgressReporter : ProgressReporter {

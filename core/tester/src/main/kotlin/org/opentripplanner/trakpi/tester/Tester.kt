@@ -1,5 +1,6 @@
 package org.opentripplanner.trakpi.tester
 
+import org.opentripplanner.trakpi.common.ProgressTracker
 import org.opentripplanner.trakpi.common.mapConcurrently
 import org.opentripplanner.trakpi.tester.spi.RequestFileLoader
 import org.opentripplanner.trakpi.tester.spi.ResultsWriter

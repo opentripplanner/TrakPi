@@ -1,11 +1,11 @@
-package org.opentripplanner.trakpi.tester
+package org.opentripplanner.trakpi.common
 
 /**
- * Tracks progress through a run of [total] requests and reports it once every [reportEveryItems]
+ * Tracks progress through a run of [total] items and reports it once every [reportEveryItems]
  * items processed, plus once at the end. The caller drives it with the running count of items
  * processed, calling [tryReportProgress] after each item. A run of no items never reports.
  */
-internal class ProgressTracker(
+class ProgressTracker(
     private val total: Int,
     private val reportEveryItems: Int = DEFAULT_REPORT_EVERY_ITEMS,
     private val reporter: ProgressReporter = LoggingProgressReporter(),
