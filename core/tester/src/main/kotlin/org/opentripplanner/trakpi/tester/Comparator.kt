@@ -11,14 +11,13 @@ import org.opentripplanner.trakpi.tester.spi.kpi.ComparativeKPICalculator
 import org.opentripplanner.trakpi.tester.spi.kpi.calculate
 
 /**
- * Scores an already-completed [run] against a [referenceVersion] in a second pass. Reads both versions'
+ * Scores an already-completed [run] against a [referenceVersion]. Reads both versions'
  * archived responses for the run's testset as [ComparisonCase]s, computes each of the
  * [comparativeKpiCalculators] over a case's request and its (subject, reference) responses, and writes the
  * comparative KPIs back under [run], so they land alongside the run's own KPIs, under the same run id.
  *
- * Comparison is decoupled from the test run: each version is tested once, on its own, and any two stored
- * runs are compared afterwards without re-running the planner. Only the subject responses that have a
- * matching reference response are scored. The rest are counted and reported.
+ * Only the subject responses that have a matching reference response are scored. The rest are counted and
+ * reported.
  *
  * The comparison cases are consumed one at a time, so memory stays flat however large the testset is. How fast
  * they are read is up to the [resultsReader].
